@@ -1,0 +1,16 @@
+services:
+  moneditapp:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      # Which quoted peso rate to value peso holdings at:
+      # oficial, blue, bolsa (MEP), contadoconliqui, cripto or tarjeta.
+      DOLAR_KIND: ${DOLAR_KIND:-bolsa}
+      PRICE_CACHE_SECONDS: ${PRICE_CACHE_SECONDS:-900}
+    volumes:
+      - moneditapp-data:/data
+    restart: unless-stopped
+
+volumes:
+  moneditapp-data:
